@@ -2,14 +2,18 @@ SATISH INTERIOR WORLD - WEBSITE
 ===============================
 
 WHAT IS IN THIS WEBSITE
-- Entry form: first-time visitors fill name + mobile (+ what they need) once, then the site opens (English / Kannada).
+- Entry form: pops up for first-time visitors; they can fill name + mobile (+ what they need) or skip it and browse (English / Kannada). A skip is remembered on that device for 30 days.
 - 3D scroll showroom, design gallery, Heritage-vs-Modern slider.
 - "Our materials": Plywood (Commercial, BWR, BWP, Marine), Solid wood (Teak, Neem, Honne, Mahogany, Acacia, Red Sal,
   Rosewood), Laminated work, Veneer, MDF / HDHMR / HDF, Finishes & fittings - plus a job guide, comparison table and FAQ.
   (Edit the words in js\materials.js.)
 - Instant Quote estimator (English / Kannada) with PDF quote + WhatsApp button (rates in js\rates.js).
 - Detailed enquiry form, live open/closed status, map, call + WhatsApp buttons.
-- Owner dashboard: /owner (password protected, separate link on the same website).
+- Owner page: /owner (password protected, separate link on the same website). The owner can:
+    * see every customer, enquiry, quotation and review, and approve reviews;
+    * Products & photos: edit / remove any design, change its photos, add new products with photos and new categories;
+    * Website look: pick one of 50 colour themes for the customer website (the owner page never changes);
+    * Password: change the owner password at any time.
 
 WHERE EVERY LEAD GOES
   1. E-mail to satishinteriorworld@gmail.com  - [NEW VISITOR] / [DETAILED ENQUIRY] / [QUOTATION]

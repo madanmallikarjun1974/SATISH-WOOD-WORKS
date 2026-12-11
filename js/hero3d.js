@@ -26,7 +26,13 @@
   var ST = [6, -16, -42, -68, -94, -120];          // camera stops (intro + 5 chapters)
   var PZ = [-26, -52, -78, -104, -130];            // portal depth for each chapter
   var CORR_HALF = 6.5, CORR_H = 7, Z_NEAR = 12, Z_FAR = -146;
-  var FOG = [0.035, 0.024, 0.017];
+  var FOG = [0.035, 0.024, 0.017], ACC = [1, .74, .38];
+  /* the owner's colour theme tints the showroom's fog + light glow */
+  window.SIW_tintHero = function (t) {
+    if (!t || !t.hero) return; var h = String(t.hero).replace('#', ''), a = String(t.ah2 || '#f2c577').replace('#', '');
+    for (var i = 0; i < 3; i++) { FOG[i] = parseInt(h.substr(i * 2, 2), 16) / 255 * .34; ACC[i] = .55 + parseInt(a.substr(i * 2, 2), 16) / 255 * .45; }
+  };
+  if (window.SIW_THEME) window.SIW_tintHero(window.SIW_THEME);
 
   /* ---------- tiny mat4 ---------- (column-major) */
   var M = {
@@ -346,7 +352,7 @@
     for (k = 0; k < 5; k++) {
       var z = PZ[k]; if (Math.abs(z - c.z) > 80) continue;
       [-1, 1].forEach(function (side) {
-        var x = side * L.x, warm = side < 0 ? [1, .62, .26] : [1, .86, .62];
+        var x = side * L.x, warm = side < 0 ? [ACC[0], ACC[1] * .84, ACC[2] * .7] : [ACC[0], ACC[1] * .95, ACC[2] * 1.1];
         glow(1, warm, .34, M.trs(x, L.cy, z - .3, -side * .2, 0, L.w * 1.9, L.h * 1.45));                     // halo
         glow(2, warm, .26, M.trs(x, L.cy + L.h * .5 + 1.8 * L.s, z + .1, 0, 0, L.w * 1.5, 4.2 * L.s));       // beam from ceiling
         glow(1, warm, .6, M.trs(x, .02, z + 1.7, 0, -Math.PI / 2, L.w * 1.7, 3.6 * L.s));                    // floor pool

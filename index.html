@@ -15,8 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/extra.css">
-<script>/* entry form: show it straight away (before the page finishes loading) for first-time visitors */
-try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&&__p.vid&&__p.name&&/^[6-9][0-9]{9}$/.test(String(__p.phone||''))))document.documentElement.className+=' gate-on'}catch(e){document.documentElement.className+=' gate-on'}</script>
+<script src="js/themes.js"></script>
+<script>/* colour theme chosen by the owner (last saved copy) — painted before the page shows */
+try{var __s=JSON.parse(localStorage.getItem('siw_site_v1')||'{}'),__q=location.search.match(/[?&]theme=([a-z0-9-]+)/);SIW_applyTheme(__q?__q[1]:(__s.theme||'classic-teak'))}catch(e){}</script>
+<script>/* entry form: pops up for first-time visitors — they can fill it or skip it (a skip is remembered for 30 days on that device) */
+try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null'),__k=+localStorage.getItem('sww_gate_skip_v1')||0;if(!(__p&&__p.vid&&__p.name&&/^[6-9][0-9]{9}$/.test(String(__p.phone||'')))&&!(__k&&Date.now()-__k<2592e6))document.documentElement.className+=' gate-on'}catch(e){document.documentElement.className+=' gate-on'}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"Satish Interior World","description":"Manufacturer, wholesaler and trader of interior woodwork, plywood, timber, laminates, veneer, MDF/HDF boards and furniture in Bengaluru.","telephone":"+91 96060 80871","email":"satishinteriorworld@gmail.com","address":{"@type":"PostalAddress","streetAddress":"#2 Pipeline Road, Ganigarahalli","addressLocality":"Bengaluru","addressRegion":"Karnataka","postalCode":"560090","addressCountry":"IN"},"hasMap":"https://maps.app.goo.gl/fVx5kCrVqAEBuy5YA","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"18:00"}]}
 </script>
@@ -25,7 +28,6 @@ try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ ENTRY FORM (must be filled once before the site opens) ============ -->
-<noscript><style>body>*:not(#gate):not(noscript){display:none!important}.gate{display:flex!important}.gate form{display:none}.gate-noscript{display:block!important}</style></noscript>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-sub">
   <div class="gate-card">
     <div class="gate-art" aria-hidden="true">
@@ -34,12 +36,11 @@ try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&
     </div>
     <div class="gate-main">
       <div class="gate-top">
-        <span class="gate-brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a110b" stroke="#d9a24a" stroke-opacity=".5"/><g fill="none" stroke="#d9a24a" stroke-width="3.4" stroke-linecap="round"><path d="M18 20h28M18 32h28M18 44h28"/><path d="M26 14v36M38 14v36" stroke-width="2" opacity=".55"/></g></svg><span><b>Satish</b> Interior World</span></span>
-        <div class="gate-lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="kn">ಕನ್ನಡ</button></div>
+        <span class="gate-brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill:var(--hero-bg);stroke:var(--ah)" stroke-opacity=".5"/><g fill="none" style="stroke:var(--ah)" stroke-width="3.4" stroke-linecap="round"><path d="M18 20h28M18 32h28M18 44h28"/><path d="M26 14v36M38 14v36" stroke-width="2" opacity=".55"/></g></svg><span><b>Satish</b> Interior World</span></span>
+        <div class="gate-tools"><div class="gate-lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="kn">ಕನ್ನಡ</button></div><button type="button" class="gate-x" id="gate-x" aria-label="Skip the form" data-g-aria="skipAria">✕</button></div>
       </div>
       <h2 id="gate-title" data-g="title">Welcome to Satish Interior World</h2>
-      <p id="gate-sub" class="gate-sub" data-g="sub">Tell us a little about you to step into the showroom.</p>
-      <p class="gate-noscript" style="display:none;color:#ffb199;font-weight:700">Please turn on JavaScript in your browser to fill the entry form and open the website.</p>
+      <p id="gate-sub" class="gate-sub" data-g="sub">Want us to get in touch? Fill this short form — or skip it and look around.</p>
       <form id="gate-form" novalidate autocomplete="on">
         <div class="fld-row">
           <label class="fld"><span data-g="name">Your name *</span><input name="gname" required autocomplete="name" maxlength="80" data-gp="name" placeholder="Full name"></label>
@@ -55,9 +56,9 @@ try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&
         <label class="consent"><input type="checkbox" name="gconsent" required><span data-g="consent">I agree to be contacted by Satish Interior World about my enquiry. *</span></label>
         <input class="hp" type="text" name="gwebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-err" id="gate-err" role="alert" hidden></p>
-        <button class="btn btn-brass btn-lg" type="submit" id="gate-go"><span data-g="go">Enter the showroom</span></button>
+        <div class="gate-act"><button class="btn btn-brass btn-lg" type="submit" id="gate-go"><span data-g="go">Submit &amp; enter</span></button><button class="btn btn-ghost btn-lg" type="button" id="gate-skip"><span data-g="skip">Skip for now</span></button></div>
       </form>
-      <p class="gate-fine"><span data-g="fine">Your details are used only to contact you about your enquiry.</span> <a data-phone-btn href="#" hidden></a></p>
+      <p class="gate-fine"><span data-g="fine">Totally optional — you can skip this and browse freely. Your details are used only to contact you about your enquiry.</span> <a data-phone-btn href="#" hidden></a></p>
     </div>
   </div>
 </div>
@@ -65,7 +66,7 @@ try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
   <a class="brand" href="#top" aria-label="Satish Interior World — home">
-    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a110b" stroke="#d9a24a" stroke-opacity=".5"/><g fill="none" stroke="#d9a24a" stroke-width="3.4" stroke-linecap="round"><path d="M18 20h28M18 32h28M18 44h28"/><path d="M26 14v36M38 14v36" stroke-width="2" opacity=".55"/></g></svg>
+    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill:var(--hero-bg);stroke:var(--ah)" stroke-opacity=".5"/><g fill="none" style="stroke:var(--ah)" stroke-width="3.4" stroke-linecap="round"><path d="M18 20h28M18 32h28M18 44h28"/><path d="M26 14v36M38 14v36" stroke-width="2" opacity=".55"/></g></svg>
     <span><b>Satish</b> Interior World</span>
   </a>
   <nav class="nav" aria-label="Main">
@@ -431,6 +432,7 @@ try{var __p=JSON.parse(localStorage.getItem('sww_visitor_v1')||'null');if(!(__p&
 <script src="js/schema.js"></script>
 <script src="js/xlsx-lite.js"></script>
 <script src="js/catalog.js"></script>
+<script src="js/site.js"></script>
 <script src="js/hero-data.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/main.js"></script>

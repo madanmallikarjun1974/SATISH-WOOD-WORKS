@@ -1,5 +1,5 @@
 /* ============================================================
-   Entry form — first-time visitors fill this once, then the website opens.
+   Entry form — pops up for first-time visitors. They may fill it in (once) or skip it; either way the website opens.
    English / Kannada. Sends a 'registration' lead through SWW_LEADS.
    ============================================================ */
 (function () {
@@ -11,17 +11,17 @@
 
   var T = {
     en: {
-      title: 'Welcome to Satish Interior World', sub: 'Tell us a little about you to step into the showroom — interiors, furniture and every wood material.',
+      title: 'Welcome to Satish Interior World', sub: 'Want us to get in touch? Fill this short form — or skip it and look around the showroom.', skip: 'Skip for now', skipAria: 'Skip the form',
       name: 'Your name *', phone: 'Mobile number *', email: 'Email <i>(optional)</i>', area: 'Area / city <i>(optional)</i>', interest: 'What are you looking for? <i>(optional)</i>',
-      consent: 'I agree to be contacted by Satish Interior World about my enquiry. *', go: 'Enter the showroom', fine: 'Your details are used only to contact you about your enquiry.', artline: 'Interiors · Furniture · Wood materials',
+      consent: 'I agree to be contacted by Satish Interior World about my enquiry. *', go: 'Submit & enter', fine: 'Totally optional — you can skip this and browse freely. Your details are used only to contact you about your enquiry.', artline: 'Interiors · Furniture · Wood materials',
       eName: 'your name', ePhone: 'a valid 10-digit mobile number', eConsent: 'your consent to be contacted', pre: 'Please enter ', call: 'Prefer to talk? Call ',
       opts: ['Modular kitchen', 'Wardrobes', 'Doors & windows', 'Furniture', 'Full home interiors', 'Plywood / wood / boards', 'Just browsing'],
       ph: { name: 'Full name', area: 'e.g. Yeshwanthpur' }
     },
     kn: {
-      title: 'ಸತೀಶ್ ಇಂಟೀರಿಯರ್ ವರ್ಲ್ಡ್‌ಗೆ ಸ್ವಾಗತ', sub: 'ಶೋರೂಂ ನೋಡಲು ನಿಮ್ಮ ಸಣ್ಣ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ — ಇಂಟೀರಿಯರ್, ಪೀಠೋಪಕರಣ ಮತ್ತು ಎಲ್ಲಾ ಮರದ ಸಾಮಗ್ರಿಗಳು.',
+      title: 'ಸತೀಶ್ ಇಂಟೀರಿಯರ್ ವರ್ಲ್ಡ್‌ಗೆ ಸ್ವಾಗತ', sub: 'ನಾವು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಬೇಕೆ? ಈ ಸಣ್ಣ ಫಾರ್ಮ್ ತುಂಬಿ — ಅಥವಾ ಬಿಟ್ಟು ಶೋರೂಂ ನೋಡಿ.', skip: 'ಈಗ ಬೇಡ', skipAria: 'ಫಾರ್ಮ್ ಬಿಟ್ಟುಬಿಡಿ',
       name: 'ನಿಮ್ಮ ಹೆಸರು *', phone: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *', email: 'ಇಮೇಲ್ <i>(ಐಚ್ಛಿಕ)</i>', area: 'ಪ್ರದೇಶ / ನಗರ <i>(ಐಚ್ಛಿಕ)</i>', interest: 'ನಿಮಗೆ ಏನು ಬೇಕು? <i>(ಐಚ್ಛಿಕ)</i>',
-      consent: 'ನನ್ನ ವಿಚಾರಣೆಗಾಗಿ ಸತೀಶ್ ಇಂಟೀರಿಯರ್ ವರ್ಲ್ಡ್ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. *', go: 'ಶೋರೂಂ ಪ್ರವೇಶಿಸಿ', fine: 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', artline: 'ಇಂಟೀರಿಯರ್ · ಪೀಠೋಪಕರಣ · ಮರದ ಸಾಮಗ್ರಿ',
+      consent: 'ನನ್ನ ವಿಚಾರಣೆಗಾಗಿ ಸತೀಶ್ ಇಂಟೀರಿಯರ್ ವರ್ಲ್ಡ್ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. *', go: 'ಸಲ್ಲಿಸಿ & ಪ್ರವೇಶಿಸಿ', fine: 'ಇದು ಐಚ್ಛಿಕ — ಬೇಕಿದ್ದರೆ ಬಿಟ್ಟು ನೋಡಬಹುದು. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.', artline: 'ಇಂಟೀರಿಯರ್ · ಪೀಠೋಪಕರಣ · ಮರದ ಸಾಮಗ್ರಿ',
       eName: 'ನಿಮ್ಮ ಹೆಸರು', ePhone: 'ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', eConsent: 'ಸಂಪರ್ಕಿಸಲು ನಿಮ್ಮ ಒಪ್ಪಿಗೆ', pre: 'ದಯವಿಟ್ಟು ನಮೂದಿಸಿ: ', call: 'ಮಾತನಾಡಲು ಇಷ್ಟವೇ? ಕರೆ ಮಾಡಿ ',
       opts: ['ಮಾಡ್ಯುಲರ್ ಕಿಚನ್', 'ವಾರ್ಡ್‌ರೋಬ್', 'ಬಾಗಿಲು ಮತ್ತು ಕಿಟಕಿ', 'ಪೀಠೋಪಕರಣ', 'ಪೂರ್ಣ ಮನೆ ಇಂಟೀರಿಯರ್', 'ಪ್ಲೈವುಡ್ / ಮರ / ಬೋರ್ಡ್', 'ಕೇವಲ ನೋಡುತ್ತಿದ್ದೇನೆ'],
       ph: { name: 'ಪೂರ್ಣ ಹೆಸರು', area: 'ಉದಾ. ಯಶವಂತಪುರ' }
@@ -33,6 +33,7 @@
   function paint() {
     var d = T[lang]; gate.lang = lang === 'kn' ? 'kn' : 'en'; gate.classList.toggle('is-kn', lang === 'kn');
     Array.prototype.forEach.call(gate.querySelectorAll('[data-g]'), function (el) { var k = el.getAttribute('data-g'); if (d[k] != null) el.innerHTML = d[k]; });
+    var xb = $('#gate-x'); if (xb) xb.setAttribute('aria-label', d.skipAria || '');
     var keep = (form.querySelector('input[name=ginterest]:checked') || {}).value;
     $('#g-interest').innerHTML = d.opts.map(function (o, i) { return '<label><input type="radio" name="ginterest" value="' + EN_OPTS[i] + '"' + (keep === EN_OPTS[i] ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('');
     $('input[name=gname]').placeholder = d.ph.name; $('input[name=garea]').placeholder = d.ph.area;
@@ -76,6 +77,7 @@
       area: $('input[name=garea]').value.trim(), interest: (form.querySelector('input[name=ginterest]:checked') || {}).value || '', lang: lang
     };
     if ($('input[name=gwebsite]').value) { /* honeypot: bots get in, nothing is sent */ unlock(); return; }
+    try { localStorage.removeItem(SK); } catch (er) {}
     var p = L.setProfile({ name: d.name, phone: d.phone, email: d.email, area: d.area, interest: d.interest, lang: lang });
     L.send('registration', { name: d.name, phone: d.phone, email: d.email, area: d.area, interest: d.interest, lang: lang, vid: p.vid });
     try { window.dispatchEvent(new CustomEvent('sww:registered', { detail: p })); } catch (er) {}
@@ -83,19 +85,30 @@
     toast(lang === 'kn' ? 'ಸ್ವಾಗತ, ' + d.name.split(' ')[0] + '!' : 'Welcome, ' + d.name.split(' ')[0] + '!');
   });
 
+  /* ---------- skip: the visitor may leave the form empty ---------- */
+  var SK = 'sww_gate_skip_v1';
+  function skip() {
+    try { localStorage.setItem(SK, String(Date.now())); } catch (e) {}
+    unlock();
+  }
+  $('#gate-skip').addEventListener('click', skip);
+  $('#gate-x').addEventListener('click', skip);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gate.hidden && root.classList.contains('gate-on')) skip(); });
+
   function toast(msg) {
     var t = document.createElement('div'); t.className = 'welcome-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
     setTimeout(function () { t.classList.add('out'); }, 2600); setTimeout(function () { t.remove(); }, 3200);
   }
 
   paint();
-  if (!L.profile()) lock(); else { gate.hidden = true; root.classList.remove('gate-on'); }
+  var skipped = 0; try { skipped = +localStorage.getItem(SK) || 0; } catch (e) {}
+  if (!L.profile() && !(skipped && Date.now() - skipped < 30 * 864e5)) lock(); else { gate.hidden = true; root.classList.remove('gate-on'); }
 
   /* ---------- preview ribbon (only when previewMode is on in config.js) ---------- */
   if (CFG.previewMode && CFG.previewBadge !== false) {
     var r = document.createElement('div'); r.className = 'pv-ribbon'; r.setAttribute('data-keep-live', '');
     r.innerHTML = '<b>PREVIEW</b><span>Nothing is sent to e-mail</span><button type="button">Reset entry form</button>';
-    r.querySelector('button').addEventListener('click', function () { L.clearProfile(); try { localStorage.removeItem('sww_est_v1'); } catch (e) {} location.reload(); });
+    r.querySelector('button').addEventListener('click', function () { L.clearProfile(); try { localStorage.removeItem(SK); localStorage.removeItem('sww_est_v1'); } catch (e) {} location.reload(); });
     document.body.appendChild(r);
   }
 })();

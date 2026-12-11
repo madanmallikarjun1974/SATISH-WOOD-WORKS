@@ -29,10 +29,40 @@
       s.src = url + (url.indexOf('?') > -1 ? '&' : '?') + q + '&callback=' + cb; document.head.appendChild(s);
     });
   }
+  /* ---------- talk to the data store (Google Apps Script) — the password travels in the request body, never in a link ---------- */
+  var DEMO_PWK = 'siw_demo_pw_v1';
+  function demoPw() { try { return localStorage.getItem(DEMO_PWK) || ''; } catch (e) { return ''; } }
+  function call(action, payload, key) {
+    payload = payload || {};
+    if (st.mode === 'sheet') {
+      var body = { action: action, key: key != null ? key : st.key }; Object.keys(payload).forEach(function (k) { body[k] = payload[k]; });
+      return fetch(CFG.sheetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || 'Something went wrong'); return d; });
+    }
+    return localCall(action, payload, key != null ? key : st.key);
+  }
+  /* preview / demo mode: everything is kept in this browser only */
+  function localCall(action, p, key) {
+    var S = window.SIW_SITE;
+    return new Promise(function (res, rej) {
+      if (action === 'site_get') return res({ ok: true, site: S.read() });
+      if (action === 'site_save') { var n = JSON.parse(JSON.stringify(p.site || {})); n.v = Date.now(); if (!S.write(n)) return rej(new Error('This browser has no more room for photos in preview mode. On the live website there is no such limit.')); return res({ ok: true, site: n }); }
+      if (action === 'upload') return res({ ok: true, ref: 'data:' + p.mime + ';base64,' + p.data });
+      if (action === 'photo_delete') return res({ ok: true });
+      if (action === 'password') {
+        if (demoPw() && key !== demoPw()) return rej(new Error('Wrong password'));
+        if (String(p.newKey || '').length < 8) return rej(new Error('The new password must be at least 8 characters.'));
+        try { localStorage.setItem(DEMO_PWK, p.newKey); } catch (e) {} return res({ ok: true });
+      }
+      rej(new Error('Not available in preview mode'));
+    });
+  }
+  window.SIW_OWNER = { call: call, mode: function () { return st.mode; }, key: function () { return st.key; }, setKey: function (k) { st.key = k; try { sessionStorage.setItem(SK, k); } catch (e) {} }, sample: function () { return st.sample; }, hooks: { login: [], logout: [] } };
   function fetchAll(key) {
-    if (st.mode === 'sheet') return jsonp(CFG.sheetUrl, { action: 'list', key: key }).then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || 'Wrong password'); return d.rows || []; });
+    if (st.mode === 'sheet') return call('list', {}, key).then(function (d) { return d.rows || []; });
     if (st.mode === 'server') return fetch('/api/owner/leads?key=' + encodeURIComponent(key), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw new Error(d.error || 'Wrong password'); return d.rows || []; });
-    return new Promise(function (res, rej) { if (!key || (CFG.previewPassword && key !== CFG.previewPassword)) rej(new Error('Wrong password')); else res(st.sample ? sampleData() : L.local()); });
+    return new Promise(function (res, rej) { if (!key || (CFG.previewPassword && key !== CFG.previewPassword) || (demoPw() && key !== demoPw())) rej(new Error('Wrong password')); else res(st.sample ? sampleData() : L.local()); });
   }
 
   /* ---------- sample data (clearly labelled) ---------- */
@@ -180,7 +210,7 @@
   }
   function setReview(id, status) {
     var done;
-    if (st.mode === 'sheet') done = jsonp(CFG.sheetUrl, { action: 'review_set', key: st.key, id: id, status: status }).then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || 'failed'); });
+    if (st.mode === 'sheet') done = call('review_set', { id: id, status: status }).then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || 'failed'); });
     else if (st.mode === 'server') done = fetch('/api/owner/review?key=' + encodeURIComponent(st.key) + '&id=' + encodeURIComponent(id) + '&status=' + status, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw new Error(d.error || 'failed'); });
     else { if (st.sample) st.sampleStatus[id] = status; else L.setReviewStatus(id, status); done = Promise.resolve(); }
     return done.then(function () { st.recs.forEach(function (r) { if (r.id === id) r.status = status; }); if (st.mode !== 'local') st.recs.forEach(function (r) { if (r.id === id) r.status = status; }); render(); }).catch(function (e) { alert('Could not update the review: ' + e.message); });
@@ -226,11 +256,11 @@
       st.recs = rows.filter(function (r) { return r && r.type && r.ts; }); st.key = key;
       try { sessionStorage.setItem(SK, key); } catch (e) {}
       $('#login').hidden = true; $('#dash').hidden = false; $('#stamp').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
-      banner(); render();
+      banner(); render(); if (!quiet) window.SIW_OWNER.hooks.login.forEach(function (f) { try { f(); } catch (e) {} });
       clearInterval(st.timer); if (st.mode !== 'local') st.timer = setInterval(function () { load(st.key, true).catch(function () {}); }, 60000);
     });
   }
-  function logout() { try { sessionStorage.removeItem(SK); } catch (e) {} clearInterval(st.timer); st.key = ''; st.recs = []; st.sample = false; closeDrawer(); $('#dash').hidden = true; $('#login').hidden = false; $('#pw').value = ''; $('#pw').focus(); }
+  function logout() { try { sessionStorage.removeItem(SK); } catch (e) {} clearInterval(st.timer); window.SIW_OWNER.hooks.logout.forEach(function (f) { try { f(); } catch (e) {} }); st.key = ''; st.recs = []; st.sample = false; closeDrawer(); $('#dash').hidden = true; $('#login').hidden = false; $('#pw').value = ''; $('#pw').focus(); }
 
   $('#login-form').addEventListener('submit', function (e) {
     e.preventDefault(); var pw = $('#pw').value, err = $('#login-err'), btn = $('#login-go'); err.hidden = true; btn.disabled = true; $('span', btn).textContent = 'Checking…';
